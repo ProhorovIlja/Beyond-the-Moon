@@ -31,3 +31,7 @@ Working title, original lunar dark-fantasy setting. The world of Asterveil is th
 3. v0.3 cooperative alpha: authoritative room, reconnect, four-player boss encounter, rollback/reconciliation, reward transaction integrity. Gate: latency and abuse testing, server restart recovery and no item duplication in tested cases.
 4. v0.4 persistent RPG: accounts, inventory slots, crafting, class mastery, pets, quests, social hub and moderation. Gate: security review, reproducible deployment, recovery test and progression balance review.
 5. v0.5 public beta: multi-region content, raids, normalized PvP, accessibility, localization, account deletion, reporting, load tests and player feedback. Production release only after objective quality checks.
+
+## v0.2 preview implementation status
+
+A dependency-free WebGL2 rendering experiment was added alongside the existing Canvas fallback. This is an interim technical slice, not a decision to abandon the Babylon.js production architecture. Real GPU validation, imported licensed rigged assets, animation blending, pathing/collision, premium sound, multiplayer and performance gates remain open.
