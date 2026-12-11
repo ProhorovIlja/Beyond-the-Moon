@@ -35,3 +35,7 @@ Working title, original lunar dark-fantasy setting. The world of Asterveil is th
 ## v0.2 preview implementation status
 
 A dependency-free WebGL2 rendering experiment was added alongside the existing Canvas fallback. This is an interim technical slice, not a decision to abandon the Babylon.js production architecture. Real GPU validation, imported licensed rigged assets, animation blending, pathing/collision, premium sound, multiplayer and performance gates remain open.
+
+## v0.3 systems increment
+
+The dependency-free combat-rules module provides deterministic inputs for damage, stagger/resonance, equipment migration, crafting and controller deadzones. It is not a full server-authoritative simulation. See QUALITY.md for cross-platform design research and production quality gates. Version numbers describe preview increments, not completion of the original multiplayer delivery gate.
