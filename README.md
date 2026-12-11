@@ -1,6 +1,6 @@
 # Beyond the Moon — The Hollow Gate
 
-**Version 0.2.0-preview — experimental 3D renderer + playable local combat prototype**
+**Version 0.3.0-preview — combat & mastery systems**
 
 An original browser action RPG inspired by the accessible, cooperative dungeon-crawling design of Arcane Legends. This build is a self-contained, offline-capable gameplay experiment, not yet an MMO or production 3D client.
 
@@ -38,3 +38,9 @@ See [DESIGN.md](DESIGN.md) and [ASSETS.md](ASSETS.md). The prototype is delibera
 - Run index.html from a static server. Keep renderer3d.js next to it.
 - Manual checks: node test_renderer.cjs (mock WebGL API, geometry/restore checks); python test_3d.py with Playwright/Chromium installed (inlines scripts and uses a mocked storage layer).
 - The sandbox passed gameplay regression checks with 2D fallback and CPU-side geometry tests; its Chromium denied WebGL2 context creation and local HTTP navigation. Real GLSL compilation, GPU appearance, hardware performance, browser storage persistence and mobile hardware remain unverified. This is not the finished v0.2 production vertical slice.
+
+## v0.3 combat & mastery preview
+
+Three-hit finishers, precision parry (Q / touch Parry / B or Circle), riposte, stagger and resistance, mark/burst resonance (skill 1 then 3 on the same enemy within five seconds), boss phase cadence, directional melee tells, hitstop and synthesized ambience. Gear now has weapon, armor and relic slots, deterministic tempering and salvage, and three refundable mastery paths. Existing relics migrate to the relic slot; old talent bonuses are retained. Standard gamepad gameplay: left stick move, X/Square basic, A/Cross dodge, B/Circle parry, Y/Triangle skill 1, LB/L1 skill 2, RB/R1 skill 3, Start pause, Select/Back inventory. Title and inventory navigation still require pointer/touch.
+
+Manual validation: node test_combat.cjs, node test_renderer.cjs, python test_3d.py, python test_mastery.py (Playwright + Chromium; optional CHROMIUM_PATH). Rules, mock WebGL renderer, compatibility-mode gameplay and new mastery/crafting UI pass. Actual WebGL2 context, real hardware controllers and persistent localStorage reload remain unverified in this sandbox. See QUALITY.md for production acceptance gates. Audio and geometry remain original placeholders.
