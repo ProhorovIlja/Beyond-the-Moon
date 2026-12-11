@@ -51,3 +51,10 @@ Manual validation: node test_combat.cjs, node test_renderer.cjs, python test_3d.
 - Armor and trim dyes, four headgear silhouettes (Sentinel/Hood available immediately, Crown after one expedition, Halo after three), and existing cloak dyes. Appearance is separate from item stats and migrates older saves. Both renderers implement the new appearance.
 - Settings during gameplay: independent volume sliders, camera shake intensity, particle density. Local preferences retained separately from the character save.
 - Manual checks: node test_combat.cjs; node test_renderer.cjs; python test_mastery.py; python test_3d.py; python test_presentation.py. The new presentation tests verify cosmetic gates, stats independence, settings, sound toggle and mocked persistence. Actual audible mix, GPU appearance, real device performance and real storage remain unverified.
+
+
+## v0.5 action & buildcraft preview
+
+- Wind-up/contact/recovery, a latest-command buffer, explicit defensive cancellation, hit interruption, timing-driven procedural weapon poses and combat-flow feedback. Perfect dodge rewards a short counter window. Eclipse Sentinel cycles cleave, nova and a fixed ground sigil.
+- Gear → Arsenal & passives: two choices per active slot for each existing class, six shared passives with level-gated capacity, free changes and save migration. Three active abilities equipped plus basic/dodge/parry. No monetized power or score rewards.
+- Run `python test_action.py` (Playwright, Chromium; optional `CHROMIUM_PATH`), alongside existing manual tests. See [COMBAT_VISION.md](COMBAT_VISION.md) for the project-wide combat, build, world, quest, raid and performance goals. These goals are not yet production features.
