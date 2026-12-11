@@ -33,3 +33,8 @@ Three-hit finishers for all three classes, 240ms parry window and riposte, direc
 ## v0.4 implemented scope
 
 Procedural score with three arrangements, separate volume buses and dynamics compression, synthesized impact layers with stereo panning and footsteps; armor/trim dyes and cosmetic helmet variants with clear-count unlocks, camera shake and particle settings. No stat effects from appearance. The tests verify settings, cosmetic rules, mocked persistence and sound toggle, not listening quality or actual GPU output. The production animation/audio acceptance gates remain open.
+
+
+## v0.5 action & buildcraft gate
+
+See [COMBAT_VISION.md](COMBAT_VISION.md) for the expanded design contract. v0.5 delivers timing-driven procedural attacks, buffer/cancel rules, build variants, passive selection, combat-flow feedback, evade counter and three boss attack patterns; authored animation assets, production balance and multiplayer remain future work.
