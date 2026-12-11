@@ -1,0 +1,31 @@
+# Beyond the Moon — design quality contract
+
+Original implementation, not a clone. References below are comparative design inputs, never a license to reuse game art, audio, code, characters, names or level designs.
+
+## Gameplay design matrix
+
+| Reference | Adopt the principle | Beyond the Moon target |
+| --- | --- | --- |
+| Arcane Legends | Short social co-op sessions, easy-to-read action | Quick dungeon matchmaking, earned companions, shared hubs |
+| Monster Hunter / Souls games | Weapon-specific commitment, readable tells, positioning | Anticipation, active frames, recovery, dodge/parry, weak points and meaningful openings |
+| Guild Wars 2 | Active defense, combo interaction, break bars | Interrupt windows, stagger resistance, cooperative elemental resonance |
+| Diablo / Path of Exile | Build-changing items, crafting, endgame variety | Bounded affixes, skill modifiers, deterministic upgrades, encounter modifiers, no mandatory seasonal reset |
+| Warframe | Modular build configuration and visual freedom | Earned mod-style runes, loadouts, separate transmog and dye channels |
+| Hades / action games | Responsive impact and clear feedback | Hitstop, directional animation, attack sound layers, readable silhouettes |
+
+References: https://wiki.guildwars2.com/wiki/Combat ; https://wiki.guildwars2.com/wiki/Combo ; https://wiki.guildwars2.com/wiki/Defiance_bar ; https://news.blizzard.com/en-us/article/24243142/sanctuary-ignites-with-itemization-systems-changes ; https://www.warframe.com/en/game/quickstart ; https://blog.playstation.com/2024/06/13/monster-hunter-wilds-interview-how-capcom-is-evolving-its-apex-franchise/ ; https://developer.mozilla.org/en-US/docs/Web/API/Gamepad_API
+
+## Quality acceptance gates (targets, not claims)
+
+- Combat: buffered input, animation events drive actual contact windows, consistent telegraph geometry, cancel rules, damage math, explicit defensive windows, aim settings. One weapon must feel excellent before adding more. Test input latency, encounter readability and build diversity with players; no animation locks that make mobile input unfair.
+- Progression: meaningful specialization, equipment sidegrades, transparent odds, deterministic crafting, salvage value, free respecs, no mandatory dailies, no purchase of power or convenience, no exclusive gameplay behind payments.
+- Art: consistent stylized lunar fantasy silhouettes, authored humanoid skeleton and retargeted clips, blend trees and additive reactions, hand/foot IK where justified, PBR materials, texture compression, mesh LODs and scalable shadows. Asset provenance and redistribution rights recorded before importing.
+- Animation: locomotion, starts/stops, directional dodge, weapon-specific combo chains, anticipation/contact/follow-through, parry, stagger, death and recovery, boss animation events. No claim that procedural limb motion is production animation.
+- Audio: original or properly licensed adaptive score, real weapon impact and Foley libraries, ambient loops, spatial attenuation, variation and mix buses, accessibility settings and loudness tests. Prototype synthesis is temporary.
+- Customization: modular meshes, dyes, earned cosmetics, appearance independent of stats, presets, loadouts, no gameplay advantages from spending.
+- Cross-platform: keyboard/mouse, touchscreen and standard browser gamepad, remapping, accessible menus, safe-area layouts, tested mobile landscape/portrait choices, low graphics tier and adaptive render scale. Native console releases are separate products and not assumed.
+- Multiplayer: authoritative shared simulation, input sequence validation, prediction/reconciliation, reconnect, durable transaction rewards, abuse tests and latency measurements. Local save data cannot be trusted for multiplayer.
+
+## v0.3 implemented scope
+
+Three-hit finishers for all three classes, 240ms parry window and riposte, directional enemy melee telegraph, enemy stagger and resistance, mark/burst resonance, boss health-based attack cadence, hitstop and layered synthesized impacts, ambient synthesized drone. Equipment slots (weapon/armor/relic), deterministic tempering, salvage, free mastery respec, legacy item migration; standard gamepad movement/actions (in-game only). Existing 3D procedural renderer remains unchanged. This is a systems preview; full animation, audio, art, networking, class-specific skill trees and additional content remain incomplete.
