@@ -1,6 +1,6 @@
 # Beyond the Moon — The Hollow Gate
 
-**Version 0.3.0-preview — combat & mastery systems**
+**Version 0.4.0-preview — sound & identity**
 
 An original browser action RPG inspired by the accessible, cooperative dungeon-crawling design of Arcane Legends. This build is a self-contained, offline-capable gameplay experiment, not yet an MMO or production 3D client.
 
@@ -44,3 +44,10 @@ See [DESIGN.md](DESIGN.md) and [ASSETS.md](ASSETS.md). The prototype is delibera
 Three-hit finishers, precision parry (Q / touch Parry / B or Circle), riposte, stagger and resistance, mark/burst resonance (skill 1 then 3 on the same enemy within five seconds), boss phase cadence, directional melee tells, hitstop and synthesized ambience. Gear now has weapon, armor and relic slots, deterministic tempering and salvage, and three refundable mastery paths. Existing relics migrate to the relic slot; old talent bonuses are retained. Standard gamepad gameplay: left stick move, X/Square basic, A/Cross dodge, B/Circle parry, Y/Triangle skill 1, LB/L1 skill 2, RB/R1 skill 3, Start pause, Select/Back inventory. Title and inventory navigation still require pointer/touch.
 
 Manual validation: node test_combat.cjs, node test_renderer.cjs, python test_3d.py, python test_mastery.py (Playwright + Chromium; optional CHROMIUM_PATH). Rules, mock WebGL renderer, compatibility-mode gameplay and new mastery/crafting UI pass. Actual WebGL2 context, real hardware controllers and persistent localStorage reload remain unverified in this sandbox. See QUALITY.md for production acceptance gates. Audio and geometry remain original placeholders.
+
+## v0.4 sound & identity preview
+
+- Original procedural musical score with exploration, combat and boss arrangements, layered impact synthesis, stereo-positioned hits and footsteps. Independent master/music/SFX buses, compressor, no external audio or copied recordings. Enable sound with the Sound button. Audio rendering is not a recorded or professionally mixed soundtrack.
+- Armor and trim dyes, four headgear silhouettes (Sentinel/Hood available immediately, Crown after one expedition, Halo after three), and existing cloak dyes. Appearance is separate from item stats and migrates older saves. Both renderers implement the new appearance.
+- Settings during gameplay: independent volume sliders, camera shake intensity, particle density. Local preferences retained separately from the character save.
+- Manual checks: node test_combat.cjs; node test_renderer.cjs; python test_mastery.py; python test_3d.py; python test_presentation.py. The new presentation tests verify cosmetic gates, stats independence, settings, sound toggle and mocked persistence. Actual audible mix, GPU appearance, real device performance and real storage remain unverified.
