@@ -20,3 +20,5 @@ Prefer original hero models, weapon silhouettes, boss designs, signature VFX and
 ## v0.2 preview additions
 
 All 3D meshes, weapon shapes, procedural animation and shaders are original code in renderer3d.js; no third-party assets were downloaded or imported.
+
+v0.3: adds original synthesized layered impact audio and low-volume harmonic ambience. No external recordings, licensed character meshes or authored animation clips were imported. See QUALITY.md for replacement requirements.
