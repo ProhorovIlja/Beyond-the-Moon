@@ -29,3 +29,7 @@ References: https://wiki.guildwars2.com/wiki/Combat ; https://wiki.guildwars2.co
 ## v0.3 implemented scope
 
 Three-hit finishers for all three classes, 240ms parry window and riposte, directional enemy melee telegraph, enemy stagger and resistance, mark/burst resonance, boss health-based attack cadence, hitstop and layered synthesized impacts, ambient synthesized drone. Equipment slots (weapon/armor/relic), deterministic tempering, salvage, free mastery respec, legacy item migration; standard gamepad movement/actions (in-game only). Existing 3D procedural renderer remains unchanged. This is a systems preview; full animation, audio, art, networking, class-specific skill trees and additional content remain incomplete.
+
+## v0.4 implemented scope
+
+Procedural score with three arrangements, separate volume buses and dynamics compression, synthesized impact layers with stereo panning and footsteps; armor/trim dyes and cosmetic helmet variants with clear-count unlocks, camera shake and particle settings. No stat effects from appearance. The tests verify settings, cosmetic rules, mocked persistence and sound toggle, not listening quality or actual GPU output. The production animation/audio acceptance gates remain open.
