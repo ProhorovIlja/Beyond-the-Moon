@@ -16,3 +16,7 @@ No third-party art, fonts, sound recordings, music, or game assets. Shapes, char
 | https://kenney.nl/assets | Prototype UI and SFX | CC0 per individual asset page: https://kenney.nl/support |
 
 Prefer original hero models, weapon silhouettes, boss designs, signature VFX and original or commissioned audio for a distinct identity. Never assume that free-to-download equals permitted redistribution. Browser assets are retrievable by users; exclude assets with incompatible redistribution terms. For every imported file record creator, exact source URL, license/version, acquisition date, modifications, hashes and attribution requirements. Use a consistent skeleton and naming scheme. Budget textures/triangles/draw calls and test on actual devices.
+
+## v0.2 preview additions
+
+All 3D meshes, weapon shapes, procedural animation and shaders are original code in renderer3d.js; no third-party assets were downloaded or imported.
