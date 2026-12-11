@@ -38,3 +38,7 @@ Procedural score with three arrangements, separate volume buses and dynamics com
 ## v0.5 action & buildcraft gate
 
 See [COMBAT_VISION.md](COMBAT_VISION.md) for the expanded design contract. v0.5 delivers timing-driven procedural attacks, buffer/cancel rules, build variants, passive selection, combat-flow feedback, evade counter and three boss attack patterns; authored animation assets, production balance and multiplayer remain future work.
+
+## v0.6 skill-expression gate
+
+Implemented: confirmed-hit combo advancement, per-action style deduplication, recent-repeat diminishing returns, four cosmetic mastery titles, normalized boss trial with fixed class base level, no gear or mastery points, locked loadout and separate records. Normal character inventory, XP and currency are preserved. Controlled browser tests cover miss handling, multiple hits, feat qualification, source-aware defensive credit, trial isolation and title selection; no claim about human balance, real rendering/audio or production anti-cheat. Premium production gates remain unchanged.
