@@ -1,0 +1,5 @@
+const r=require('./combat-rules.js'),a=require('node:assert/strict');
+let e={type:'boss',poise:0,stagger:0,staggerLock:0,markTime:0};
+a.equal(r.impact(e,{dmg:100,tag:'mark'}).damage,100);a.equal(r.impact(e,{dmg:100,tag:'burst'}).damage,140);a.equal(r.impact(e,{dmg:100,tag:'burst'}).reaction,false);
+for(let i=0;i<10&&!e.stagger;i++)r.impact(e,{dmg:10,tag:'control'});a.ok(e.stagger>0);a.equal(r.impact(e,{dmg:100}).damage,125);r.tickEnemy(e,2);a.equal(e.stagger,0);a.ok(e.staggerLock>0);r.impact(e,{dmg:10,tag:'control'});a.equal(e.poise,0);
+let p={inventory:r.migrateItems([{id:'old',power:12,hp:20,rarity:'rare'},{id:'w',slot:'weapon',power:5,hp:0,rarity:'common'}]),slots:r.slots(null,'old'),materials:4};a.deepEqual(r.gearStats(p.inventory,p.slots),{power:12,hp:20,crit:0});a.equal(r.salvage(p,'old'),false);a.equal(r.temper(p,p.inventory[1]),true);a.equal(p.materials,2);a.equal(r.temper(p,p.inventory[1]),false);a.equal(r.salvage(p,'w'),true);a.equal(p.materials,5);a.deepEqual(r.stick(.05,.05),{x:0,y:0});a.ok(Math.abs(Math.hypot(...Object.values(r.stick(1,1)))-1)<1e-8);console.log('PASS combat, resonance, stagger lock, gear migration, crafting, gamepad deadzone');
