@@ -48,7 +48,7 @@
       else {m.frustum(x,y,0,k*.46,k*.65,k*.48,k*.42,k*.35,'#415364',7,rot);m.frustum(x,y,k*.46,k*.72,k*.42,k*.35,k*.15,k*.12,'#586878',7,rot)}}
     const data=new Float32Array(m.a);gl.bindBuffer(gl.ARRAY_BUFFER,worldBuffer);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);worldCount=data.length/6;worldSource=s.props;}
   function character(m,e,hero,s){const boss=e.type==='boss',k=hero?1:boss?1.88:e.type==='brute'?1.2:.88,a=e.angle||0,walk=e.walk||0,step=Math.sin(walk)*5,atk=hero&&e.attack>0?Math.sin(e.attack/.25*Math.PI):0,bob=walk?Math.abs(Math.sin(walk))*1.6:Math.sin(s.clock*2)*.6;
-    const color=hero?e.cloak:boss?'#735481':e.type==='brute'?'#6a4555':'#3e5b70',metal=hero?'#829daf':boss?'#b49ad0':'#52667b',edge=hero?'#c2e0e6':'#be80a5',dark='#202b3b';const co=Math.cos(a),si=Math.sin(a);const P=(forward,side,z)=>[e.x+(co*forward-si*side)*k,e.y+(si*forward+co*side)*k,(z+bob)*k];const B=(f,l,z,w,d,h,c)=>{const p=P(f,l,z);m.box(...p,w*k,d*k,h*k,c,a)};const F=(f,l,z0,z1,r0,r1,c,n=8)=>{const p=P(f,l,z0);m.frustum(p[0],p[1],p[2],P(f,l,z1)[2],r0*k,r0*k,r1*k,r1*k,c,n,a)};const L=(p,q,r,c)=>m.beam(P(...p),P(...q),r*k,c);
+    const color=hero?e.cloak:boss?'#735481':e.type==='brute'?'#6a4555':'#3e5b70',metal=hero?(e.appearance?.armor||'#829daf'):boss?'#b49ad0':'#52667b',edge=hero?(e.appearance?.trim||'#c2e0e6'):'#be80a5',dark='#202b3b';const co=Math.cos(a),si=Math.sin(a);const P=(forward,side,z)=>[e.x+(co*forward-si*side)*k,e.y+(si*forward+co*side)*k,(z+bob)*k];const B=(f,l,z,w,d,h,c)=>{const p=P(f,l,z);m.box(...p,w*k,d*k,h*k,c,a)};const F=(f,l,z0,z1,r0,r1,c,n=8)=>{const p=P(f,l,z0);m.frustum(p[0],p[1],p[2],P(f,l,z1)[2],r0*k,r0*k,r1*k,r1*k,c,n,a)};const L=(p,q,r,c)=>m.beam(P(...p),P(...q),r*k,c);
     m.disc(e.x,e.y,.75,17*k,'#15222d');if(hero)m.ring(e.x,e.y,1,21,1.5,'#8bd7e0');if(e.shield>0)m.ring(e.x,e.y,1,31,2,'#e4ce8d');
     for(const side of [-1,1]){L([0,side*6,17],[step*side,side*7,4],4,dark);B(step*side+2,side*7,1,10,7,5,metal);L([0,side*7,14],[step*side,side*7,6],2.2,metal)}
     // Articulated torso, breastplate, skirt plates and shoulder guards.
@@ -56,6 +56,7 @@
     // Cloak is double-sided triangular geometry; walking and attack change its pose.
     const c1=P(-6,-10,34),c2=P(-6,10,34),c3=P(-13-Math.abs(step)*.7,12,8),c4=P(-13-Math.abs(step)*.7,-12,8),mid=P(-18-Math.abs(step),0,5);m.tri(c1,c2,mid,color,false);m.tri(c2,c3,mid,color,false);m.tri(c4,c1,mid,color,false);
     F(0,0,36,40,5,5,dark);F(0,0,40,49,8,7,metal,8);F(0,0,49,53,7,1.5,metal,8);B(6.7,0,43,2,10,2.5,hero?'#b5f2ff':'#fa91b9');
+    if(hero&&e.appearance?.helmet==='Hood'){F(-2,0,37,48,9,10,color,8);F(-2,0,48,55,10,1,color,8);B(6.7,0,43,2,9,2,edge)}if(hero&&e.appearance?.helmet==='Crown')for(const side of [-1,0,1])L([0,side*6,49],[-1,side*7,58],1.7,edge);if(hero&&e.appearance?.helmet==='Halo'){const q=P(0,0,57);m.ring(q[0],q[1],q[2],13*k,1.8*k,edge,24)}
     if(boss)for(const side of [-1,1])L([0,side*6,49],[-3,side*12,61],2.6,'#b69ed1');
     for(const side of [-1,1]){F(0,side*10,30,37,5.6,3,metal,6);L([0,side*10,32],[3+atk*7,side*13,23],3.7,dark);L([3+atk*7,side*13,23],[9+atk*9,side*12,24+atk*7],3.2,metal)}
     const hand=[9+atk*9,12,24+atk*7];
