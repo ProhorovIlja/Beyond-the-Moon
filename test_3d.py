@@ -10,7 +10,7 @@ with sync_playwright() as pw:
     errors=[]
     page=browser.new_page(viewport={'width':1280,'height':800})
     page.on('pageerror',lambda e: errors.append(str(e)))
-    html=(root/'index.html').read_text().replace('<script src="renderer3d.js"></script>', '<script>'+ (root/'renderer3d.js').read_text()+'</script>');stub="<script>Object.defineProperty(window,'localStorage',{value:{data:{},getItem(k){return this.data[k]??null},setItem(k,v){this.data[k]=v}}});</script>";html=html.replace('<script>',stub+'<script>',1);page.set_content(html);page.wait_for_function('typeof window.BTM3D!=="undefined"');gpu=page.evaluate('BTM3D.available');
+    html=(root/'index.html').read_text().replace('<script src="renderer3d.js"></script>', '<script>'+ (root/'renderer3d.js').read_text()+'</script>');html=html.replace('<script src="combat-rules.js"></script>', '<script>'+ (root/'combat-rules.js').read_text()+'</script>');stub="<script>Object.defineProperty(window,'localStorage',{value:{data:{},getItem(k){return this.data[k]??null},setItem(k,v){this.data[k]=v}}});</script>";html=html.replace('<script>',stub+'<script>',1);page.set_content(html);page.wait_for_function('typeof window.BTM3D!=="undefined"');gpu=page.evaluate('BTM3D.available');
     if gpu: page.wait_for_function('BTM3D.active')
     else: print('SKIP GPU: WebGL2 unavailable; testing 2D fallback')
     page.get_by_text('ENTER THE HOLLOW').click();page.wait_for_function('enemies.length===6');page.wait_for_timeout(300)
