@@ -1,0 +1,3 @@
+# Beyond the Moon — contributor instructions
+
+Read [PROJECT_STATE.md](PROJECT_STATE.md), README.md, COMBAT_VISION.md, QUALITY.md, DESIGN.md and ASSETS.md before editing. Inspect the current HEAD; preserve working behavior and user saves. Keep gameplay fixed at 60 Hz and render independently. Do not introduce paid power, paid progression, paywalls, copied proprietary assets, secrets, or scheduled/background automation. Use licensed assets with recorded provenance. Update PROJECT_STATE.md at every user-requested milestone with actual commits, scope, test evidence, failures and next steps. Never claim untested features or performance. GitHub is authoritative; the selected Google Drive account stores supplementary archives/assets.
