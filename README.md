@@ -1,6 +1,6 @@
 # Beyond the Moon — The Hollow Gate
 
-**Version 0.4.0-preview — sound & identity**
+**Version 0.7.0-preview — timing foundation**
 
 An original browser action RPG inspired by the accessible, cooperative dungeon-crawling design of Arcane Legends. This build is a self-contained, offline-capable gameplay experiment, not yet an MMO or production 3D client.
 
@@ -65,3 +65,7 @@ Manual validation: node test_combat.cjs, node test_renderer.cjs, python test_3d.
 - Gear → Hall of mastery: four cosmetic titles. Moonweaver requires three damaging slots and resonance; Silver Aegis requires a parry and an evade; Untouched requires no boss damage, at least four confirmed actions and a precision defense; Eclipse Virtuoso requires all three in one standardized trial and Eclipse flow. Titles do not affect power.
 - Title screen → Sentinel trial (available with a saved character): level-five base stats, fixed enemy scaling, no gear/mastery, saved skill/passive choices locked, no XP, loot, currency or main character changes except earned feats. Normal expeditions remain available. No purchases, timed entries or paid advantages.
 - Manual test_skill.py checks rules and controlled browser scenarios. Previous action, mastery, presentation, geometry and gameplay regression tests also passed. Human completion, balance, actual GPU rendering, audio mix and device performance remain unverified. Local saves are editable; production competitive feats require authoritative validation.
+
+## v0.7 timing foundation preview
+
+Fixed 60 Hz simulation clock, bounded catch-up, tick-queued action input and uncapped application-side requestAnimationFrame rendering. Hitstop freezes whole simulation steps. Presentation interpolation, real input-to-photon measurements and browser regression tests remain pending. Run `node test_clock.cjs` for clock invariants. Read [PROJECT_STATE.md](PROJECT_STATE.md) for the current handoff and [AGENTS.md](AGENTS.md) for continuity rules.
