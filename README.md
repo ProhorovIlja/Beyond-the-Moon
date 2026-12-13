@@ -1,6 +1,6 @@
 # Beyond the Moon — The Hollow Gate
 
-**Version 0.8.0-preview — combat expression**
+**Version 0.9.0-preview — combat laboratory**
 
 An original browser action RPG inspired by the accessible, cooperative dungeon-crawling design of Arcane Legends. This build is a self-contained, offline-capable gameplay experiment, not yet an MMO or production 3D client.
 
@@ -77,3 +77,11 @@ Fixed 60 Hz simulation clock, bounded catch-up, tick-queued action input and unc
 - Hold the opposite movement direction (at least 120 degrees from the previous attack) when pressing a legal follow-up to reverse the new attack. Movement intent is captured when the command is queued and retained in the buffer. A reversal earns style only on a confirmed damaging hit.
 - Warden movement has bounded acceleration, braking and analog speed scaling. Ground momentum reverses over time; dodge is immediate and does not leave a high-speed tail. Other classes keep their previous locomotion. This is ground inertia, not DMC-style aerial inertia or jump cancelling.
 - Run `node test_expression.cjs` for actual inline simulation code with a minimal DOM/storage stub, and `node test_clock.cjs` for the clock. The v0.8 expression test passed in a JavaScript isolate with filesystem inputs supplied from GitHub. Browser/device regression, visual animation, latency and human balance remain pending.
+
+## v0.9 combat laboratory preview
+
+- From the title screen, choose a class and open **Training grounds** or **Boss practice**. Both work without an existing save. They use level-five base stats and no gear/mastery; the saved loadout is copied only if the selected class matches. Gear opens a temporary skill/passive editor in practice; those changes never affect the main save.
+- Training grounds: stationary target with 1,000 HP that immediately restores its HP on a lethal hit. No XP, loot, currency, feats or expedition progress. Reset clears combat state and session counters; it retains the practice build and hit-area preference.
+- Boss practice: fight the Eclipse Sentinel directly, from a fixed starting position, with standard boss behavior, actual damage, defeat/retry and a no-damage victory summary. No mastery title or other reward is awarded; the existing Sentinel trial remains separate.
+- Practice HUD shows the current move frame, contact frame, hit confirmation, available recovery links, buffered move, total damage/hits/confirmed actions, movement speed and active simulation time. Toggle Hit areas to see recent nominal melee areas, enemy radii and friendly projectile radii. They are explanatory overlays, not a complete swept-collision debugger; target radii extend melee reach.
+- Run `node test_practice.cjs` and `node test_expression.cjs`. Both logic suites passed in a JavaScript isolate with filesystem inputs supplied from GitHub and stubbed DOM/storage. No real browser visual, audio, input latency or balance verification yet.
