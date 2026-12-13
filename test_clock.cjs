@@ -1,11 +1,6 @@
-// Run with node test_clock.cjs. Tests the actual inline clock from index.html.
+// Run with node test_clock.cjs. Tests the shared clock from combat-rules.js.
 const assert=require('node:assert/strict');
-const fs=require('node:fs');
-const vm=require('node:vm');
-const html=fs.readFileSync(require('node:path').join(__dirname,'index.html'),'utf8');
-const start=html.indexOf('function createFixedClock('), end=html.indexOf('const fixedClock=',start);
-assert(start>=0&&end>start,'clock source missing');
-const createClock=vm.runInNewContext(html.slice(start,end)+';createFixedClock');
+const createClock=require('./combat-rules.js').createFixedClock;
 for(const hz of [30,60,90,120,144,240]){
  const c=createClock();let ticks=0;
  c.advance(0,()=>assert.fail('first frame'));

@@ -15,7 +15,7 @@ with sync_playwright() as pw:
     browser=pw.chromium.launch(headless=True,**({'executable_path':os.environ['CHROMIUM_PATH']} if os.getenv('CHROMIUM_PATH') else {}))
     page=browser.new_page(viewport={'width':1280,'height':800});errors=[];page.on('pageerror',lambda e: errors.append(str(e)))
     page.set_content(html);page.get_by_text('ENTER THE HOLLOW').click();page.wait_for_function('mode==="play"');baseline=page.evaluate('localStorage.getItem(STORAGE)');assert baseline
-    page.keyboard.press('Escape');page.get_by_text('Title screen',exact=True).click();page.get_by_text('Training grounds',exact=True).click();page.locator('#labfreeze').click();page.evaluate('p.crit=0')
+    page.keyboard.press('Escape');page.get_by_text('Title screen',exact=True).click();page.locator('#practiceDummy').click();page.locator('#labfreeze').click();page.evaluate('p.crit=0')
     tick=page.evaluate('p.lab.ticks');before=page.evaluate('clock');page.wait_for_timeout(150);assert page.evaluate('p.lab.ticks')==tick and page.evaluate('clock')==before
     page.keyboard.press('c');assert page.evaluate('inputCommands.length')==1
     page.locator('#labstep').click();assert page.evaluate('p.action?.move==="launch"&&p.lab.ticks===%d&&p.z===0'%(tick+1))
@@ -33,6 +33,14 @@ with sync_playwright() as pw:
     page.locator('#labfreeze').click();page.wait_for_function('!p.lab.frozen');page.wait_for_timeout(450);assert 'CPU p95' in page.locator('#labperf').inner_text()
     page.keyboard.press('Escape');page.get_by_text('Title screen',exact=True).click();assert page.evaluate('localStorage.getItem(STORAGE)')==baseline
     page.locator('#resume').click();assert page.evaluate('!p.practice&&p.kind==="Warden"');assert page.evaluate('localStorage.getItem(STORAGE)')==baseline
+    # Exercise the actual new target selector and live Shade sparring controls.
+    page.keyboard.press('Escape');page.get_by_text('Title screen',exact=True).click();page.locator('#practiceDummy').click()
+    page.locator('#labtarget').select_option('wraith');assert page.evaluate('enemies[0].type==="wraith"&&enemies[0].dummy')
+    page.locator('#labtarget').select_option('shade-spar');assert page.evaluate('enemies[0].type==="shade"&&enemies[0].spar&&!enemies[0].dummy')
+    page.locator('#labfreeze').click();page.evaluate('enemies[0].timer=0');page.locator('#labstep').click();assert page.evaluate('enemies[0].wind>0')
+    page.evaluate('p.y+=80;enemies[0].wind=1/120');page.locator('#labstep').click();assert page.evaluate('p.lab.taken===0&&enemies[0].x===enemies[0].dashX')
+    page.locator('#labreset').click();assert page.locator('#labtarget').input_value()=='shade-spar';assert page.evaluate('p.lab.taken===0&&!p.lab.frozen')
+    page.keyboard.press('Escape');page.get_by_text('Title screen',exact=True).click();assert page.evaluate('localStorage.getItem(STORAGE)')==baseline
     # Ranged pressure is a real committed projectile attack, not a melee-only chase.
     page.evaluate('''() => {start({kind:'Ranger',level:5},true,'boss');let e=enemies[0];e.timer=0;update(1/60);if(e.pattern!=='volley'||e.wind<=0)throw Error('missing ranged pressure');const angle=e.attackAngle;p.x+=80;update(1/60);if(e.attackAngle!==angle)throw Error('volley tracked player after tell');e.wind=1/120;update(1/60);if(shots.filter(s=>s.enemy).length!==5)throw Error('volley count');e.timer=0;update(1/60);if(e.pattern!=='sigil')throw Error('missing ranged sigil');}''')
     # A scripted, real simulation boss fight with no direct hurt(), altered stats or enemy mutations.

@@ -1,0 +1,34 @@
+// Run manually with node test_collision.cjs. Pure geometry + actual inline integration.
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const rules=require('./combat-rules.js'), sweep=rules.sweepCircle;
+const pos=(x,y,z=0)=>({x,y,z}); const near=(a,b)=>Math.abs(a-b)<1e-8;
+assert(near(sweep(pos(0,0),pos(100,0),pos(50,0),pos(50,0),5),.45),'crossing without endpoint overlap');
+assert.equal(sweep(pos(0,0),pos(100,0),pos(50,6),pos(50,6),5),null);
+assert.equal(sweep(pos(0,0),pos(0,0),pos(3,0),pos(3,0),5),0);
+assert.equal(sweep(pos(0,0),pos(0,0),pos(6,0),pos(6,0),5),null);
+assert(near(sweep(pos(0,0),pos(100,0),pos(100,0),pos(0,0),10),.45),'relative motion');
+assert.equal(sweep(pos(0,0),pos(100,0),pos(50,0,60),pos(50,0,60),5,45),null);
+assert(near(sweep(pos(0,0),pos(100,0),pos(50,0,90),pos(50,0,0),10,45),.5),'vertical and planar intervals');
+assert.equal(sweep(pos(0,0),pos(100,0),pos(50,0,100),pos(50,0,50),10,45),null);
+assert(near(sweep(pos(0,0),pos(100,0),pos(50,5),pos(50,5),5),.5),'tangent');
+const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8'),source=fs.readFileSync(path.join(__dirname,'combat-rules.js'),'utf8');
+const env=`const elements=new Map();const context={setTransform(){}};const get=id=>{if(!elements.has(id))elements.set(id,{style:{},classList:{add(){},remove(){}},addEventListener(){},getContext(){return context},firstElementChild:{style:{}}});return elements.get(id)};
+const document={getElementById:get,querySelectorAll(){return []}};const window={};const storage=new Map();const localStorage={getItem(k){return storage.get(k)??null},setItem(k,v){storage.set(k,String(v))}};const innerWidth=1280,innerHeight=800,devicePixelRatio=1;function addEventListener(){}function requestAnimationFrame(){};const navigator={getGamepads(){return []}};const module={exports:{}};`;
+const checks=`
+const assert=(ok,msg)=>{if(!ok)throw Error(msg)};
+start({kind:'Ranger',level:5},true,'dummy');p.crit=0;enemies=[];
+spawn('brute',100,35);spawn('brute',50,35);for(const e of enemies){e.dummy=true;e.maxhp=e.hp=1000}const [far,near]=enemies;
+const shot=(pierce,life=1)=>({x:0,y:35,z:0,vx:9000,vy:0,life,dmg:10,c:'#ffffff',enemy:false,pierce,hit:new Set()});
+shots=[shot(false)];update(1/60);assert(near.hp===990&&far.hp===1000&&shots.length===0,'nonpiercing must hit nearest even in reverse array order');assert(p.lab.sweeps.length===1,'sweep diagnostics');
+shots=[shot(true)];update(1/60);assert(near.hp===980&&far.hp===990&&shots.length===1,'piercing ordered contacts');const q=shots[0];q.x=0;update(1/60);assert(near.hp===980&&far.hp===990,'piercing duplicate damage');
+shots=[shot(false,.001)];update(1/60);assert(near.hp===980&&far.hp===990,'projectile beyond remaining lifetime');
+near.z=150;near.vz=0;far.z=150;far.vz=0;shots=[shot(false)];update(1/60);assert(near.hp===980&&far.hp===990,'ground projectile hit elevated target');
+start({kind:'Warden',level:5},true,'dummy','wraith');assert(enemies[0].type==='wraith'&&enemies[0].dummy,'light dummy');resetPractice();assert(enemies[0].type==='wraith','target reset');
+resetPractice('boss');assert(enemies[0].type==='boss'&&!launchEnemy(enemies[0]),'boss-weight dummy');
+resetPractice('shade-spar');let e=enemies[0];assert(e.spar&&!e.dummy&&e.damage>0,'active sparring');let savedValue=localStorage.getItem(STORAGE);e.timer=0;update(1/60);assert(e.wind>0&&e.dashX<e.x,'shade tell');const x=e.dashX,y=e.dashY;p.y+=65;e.wind=1/120;update(1/60);assert(e.x===x&&e.y===y&&p.lab.taken===0,'committed lunge missed sidestep');
+resetPractice('shade-spar');e=enemies[0];e.timer=0;update(1/60);e.wind=1/120;update(1/60);assert(p.lab.taken>0,'undefended lunge damage');
+resetPractice('shade-spar');e=enemies[0];e.timer=0;update(1/60);cast(5,true);e.wind=1/120;update(1/60);assert(p.lab.taken===0&&p.riposte>0,'shade parry counterplay');hurt(e,100000);assert(e.hp===e.maxhp&&kills===0&&p.gold===0&&p.xp===0,'spar reward isolation');assert(localStorage.getItem(STORAGE)===savedValue,'sparring wrote persistent save');
+resetPractice('shade-spar');e=enemies[0];e.timer=0;update(1/60);p.hp=1;e.wind=1/120;update(1/60);assert(mode==='dead','sparring death');$('retry').onclick();assert(mode==='play'&&p.lab.targetType==='shade-spar'&&p.lab.taken===0,'sparring retry');
+start({kind:'Warden',level:5},true,'dummy');keys={KeyD:true};requestCast(4);keys={KeyA:true};requestCast(4);requestCast(0,true);assert(inputCommands.length===2&&inputCommands[0].intent.x===-1,'duplicate queued input');
+return 'PASS: actual sweep ordering, piercing, lifetime, height, diagnostics, target variants, shade tell, sidestep, parry, death/retry, rewards and input coalescing';`;
+console.log(new Function(env+'\n'+source+'\nconst BTMRules=module.exports;\n'+html.split('<script>')[1].split('</script>')[0]+'\n'+checks)());
