@@ -42,3 +42,7 @@ See [COMBAT_VISION.md](COMBAT_VISION.md) for the expanded design contract. v0.5 
 ## v0.6 skill-expression gate
 
 Implemented: confirmed-hit combo advancement, per-action style deduplication, recent-repeat diminishing returns, four cosmetic mastery titles, normalized boss trial with fixed class base level, no gear or mastery points, locked loadout and separate records. Normal character inventory, XP and currency are preserved. Controlled browser tests cover miss handling, multiple hits, feat qualification, source-aware defensive credit, trial isolation and title selection; no claim about human balance, real rendering/audio or production anti-cheat. Premium production gates remain unchanged.
+
+## v0.11 test-environment gate
+
+A connector-exported, byte-verified source snapshot removed the DNS checkout dependency for test execution. Real Node v22 and headless Chromium 144 ran six independent JS suites and six independent Playwright browser suites. Canvas fallback, actual keyboard/touch event delivery and browser DOM behavior were exercised. WebGL2 failed context creation even with software-rendering flags; the managed Chromium policy rejected local HTTP and file navigation, so browser tests inline the source and mock storage. Geometry assertions and CPU-side frame diagnostics are not actual GPU/physical input latency measurements. One scripted zero-damage Ranger boss run passed with actual gameplay damage; no claim of human tuning or universal no-hit proof.
