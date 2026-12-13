@@ -1,6 +1,6 @@
 # Beyond the Moon — The Hollow Gate
 
-**Version 0.7.0-preview — timing foundation**
+**Version 0.8.0-preview — combat expression**
 
 An original browser action RPG inspired by the accessible, cooperative dungeon-crawling design of Arcane Legends. This build is a self-contained, offline-capable gameplay experiment, not yet an MMO or production 3D client.
 
@@ -69,3 +69,11 @@ Manual validation: node test_combat.cjs, node test_renderer.cjs, python test_3d.
 ## v0.7 timing foundation preview
 
 Fixed 60 Hz simulation clock, bounded catch-up, tick-queued action input and uncapped application-side requestAnimationFrame rendering. Hitstop freezes whole simulation steps. Presentation interpolation, real input-to-photon measurements and browser regression tests remain pending. Run `node test_clock.cjs` for clock invariants. Read [PROJECT_STATE.md](PROJECT_STATE.md) for the current handoff and [AGENTS.md](AGENTS.md) for continuity rules.
+
+## v0.8 combat expression preview
+
+- All three classes now use contact/end timings quantized to 60 Hz simulation frames.
+- Warden: hit-confirmed recovery links from basic to slot 1 or 3, and slot 1 back to basic; links open two simulation frames after contact. They require a confirmed hit, available resolve and an expired destination cooldown. Whiffs and other transitions keep normal recovery; dodge/parry still cancel defensively.
+- Hold the opposite movement direction (at least 120 degrees from the previous attack) when pressing a legal follow-up to reverse the new attack. Movement intent is captured when the command is queued and retained in the buffer. A reversal earns style only on a confirmed damaging hit.
+- Warden movement has bounded acceleration, braking and analog speed scaling. Ground momentum reverses over time; dodge is immediate and does not leave a high-speed tail. Other classes keep their previous locomotion. This is ground inertia, not DMC-style aerial inertia or jump cancelling.
+- Run `node test_expression.cjs` for actual inline simulation code with a minimal DOM/storage stub, and `node test_clock.cjs` for the clock. The v0.8 expression test passed in a JavaScript isolate with filesystem inputs supplied from GitHub. Browser/device regression, visual animation, latency and human balance remain pending.
