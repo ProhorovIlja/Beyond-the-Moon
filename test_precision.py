@@ -28,6 +28,8 @@ with sync_playwright() as pw:
     # Reset and freeze behavior never writes practice progress to the normal character.
     page.locator('#labreset').click();assert page.evaluate('p.lab.damage===0&&!p.lab.frozen');page.locator('#labfreeze').click()
     page.evaluate('''() => {hitstop=0;capturePresentation();const e=enemies[0];const x=e.x,oldCam=cam.x;e.x+=20;cam.x+=10;const frozen=p.lab.frozen;p.lab.frozen=false;const v=makePresentation(.5);p.lab.frozen=frozen;if(v.p!==p||Math.abs(v.enemies[0].x-(x+10))>1e-8||Math.abs(v.cam.x-(oldCam+5))>1e-8||e.x!==x+20)throw Error('interpolation affected simulation');e.x=x;cam.x=oldCam;resetPresentation()}''')
+    # Rendering, particles and camera shake must not consume gameplay RNG.
+    page.evaluate('''() => {let calls=0,random=Math.random;Math.random=()=>{calls++;return .5};try{shake=8;effect(p.x,p.y,'ring');for(let i=0;i<5;i++)render();if(calls!==0)throw Error('presentation consumed gameplay RNG');}finally{Math.random=random}}''')
     page.locator('#labfreeze').click();page.wait_for_function('!p.lab.frozen');page.wait_for_timeout(450);assert 'CPU p95' in page.locator('#labperf').inner_text()
     page.keyboard.press('Escape');page.get_by_text('Title screen',exact=True).click();assert page.evaluate('localStorage.getItem(STORAGE)')==baseline
     page.locator('#resume').click();assert page.evaluate('!p.practice&&p.kind==="Warden"');assert page.evaluate('localStorage.getItem(STORAGE)')==baseline
