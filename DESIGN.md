@@ -5,7 +5,7 @@ Working title, original lunar dark-fantasy setting. The world of Asterveil is th
 ## Non-negotiable fairness
 
 - All combat power, equipment, skills, classes, pets with gameplay effects, crafting and competitive access are obtainable through play. No paid XP, stat boosts, drop boosters, extra attempts, loot boxes, currency exchange from money, auction advantages or paid inventory pressure. No premium gameplay-affecting convenience.
-- If monetization is ever needed: direct-sale visual-only cosmetics, optional soundtrack/supporter packs, or a transparent one-time purchase. No purchases are implemented in v0.1. No forced daily logins, expiring progression or stamina gates.
+- If monetization is ever needed: optional voluntary support or visual-only extras, only if explicitly approved; no gameplay or content paywall. No purchases are implemented in v0.1. No forced daily logins, expiring progression or stamina gates.
 - Server validates every consequential action, inventories and reward transaction. Client never decides authoritative damage or loot. Normalized ranked PvP with cosmetic rewards and a fair matchmaking system. No claim that authoritative architecture alone defeats cheating.
 
 ## Combat and progression targets (not implemented unless noted in README)
@@ -19,7 +19,7 @@ Working title, original lunar dark-fantasy setting. The world of Asterveil is th
 ## Proposed production architecture
 
 - Client: TypeScript + Vite + Babylon.js (WebGPU when available, WebGL2 fallback). glTF/GLB with skeletal clips, animation blending, particle VFX, baked lighting, optimized shadows, KTX2 textures, mesh compression, asset streaming and graphics tiers. Accessible HTML UI over engine canvas. Target 60 fps mid-range desktop/phone at adaptive resolution; measure rather than promise.
-- Shared package: versioned data definitions, combat rules, ability state machines, progression tables, input validation, simulation tests. Fixed server tick (start at 20–30 Hz; profile), render interpolation and local prediction/reconciliation. No trust in client timestamps or hit results.
+- Shared package: versioned data definitions, combat rules, ability state machines, progression tables, input validation, simulation tests. Fixed 60 Hz gameplay/server simulation target; lower-frequency network snapshot delivery may be profiled separately. Render interpolation and local prediction/reconciliation. No trust in client timestamps or hit results.
 - Server: Node.js/TypeScript + Colyseus room model, authoritative PvE, then secure PvP. Separate authentication, HTTPS/WSS, PostgreSQL transactions for progression and item ownership, Redis optional for scaling. Signed session tokens, rate limits, idempotent rewards, telemetry with privacy controls, moderation, backups and recovery.
 - Deployment: static client on Pages for preview; real backend on a separately provisioned host; object storage/CDN for licensed optimized assets. GitHub for source and review; Drive only for design references and asset originals where appropriate, not as a real-time database or CDN.
 - Suggested monorepo: `apps/client`, `apps/server`, `packages/simulation`, `packages/content`, `assets/source-manifest`, `tests`, `docs`. Pin dependencies after installation and security review. No scheduled tasks are needed or included.
