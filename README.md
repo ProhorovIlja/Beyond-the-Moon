@@ -1,6 +1,6 @@
 # Beyond the Moon — The Hollow Gate
 
-**Version 0.9.0-preview — combat laboratory**
+**Version 0.10.0-preview — aerial combat**
 
 An original browser action RPG inspired by the accessible, cooperative dungeon-crawling design of Arcane Legends. This build is a self-contained, offline-capable gameplay experiment, not yet an MMO or production 3D client.
 
@@ -85,3 +85,13 @@ Fixed 60 Hz simulation clock, bounded catch-up, tick-queued action input and unc
 - Boss practice: fight the Eclipse Sentinel directly, from a fixed starting position, with standard boss behavior, actual damage, defeat/retry and a no-damage victory summary. No mastery title or other reward is awarded; the existing Sentinel trial remains separate.
 - Practice HUD shows the current move frame, contact frame, hit confirmation, available recovery links, buffered move, total damage/hits/confirmed actions, movement speed and active simulation time. Toggle Hit areas to see recent nominal melee areas, enemy radii and friendly projectile radii. They are explanatory overlays, not a complete swept-collision debugger; target radii extend melee reach.
 - Run `node test_practice.cjs` and `node test_expression.cjs`. Both logic suites passed in a JavaScript isolate with filesystem inputs supplied from GitHub and stubbed DOM/storage. No real browser visual, audio, input latency or balance verification yet.
+
+## v0.10 aerial combat preview
+
+Warden receives two additional action buttons (including touch). **C / left trigger** launches a grounded enemy and follows it into the air on confirmed contact; while airborne, the same button performs a dive finisher. **F / X** uses airborne slashes when elevated; **V / right trigger** performs a jump cancel only during the confirmed aerial recovery window against a still-airborne, nearby target. The jump-cancel button indicates availability. Other classes retain their existing six actions.
+
+- Launcher: 12 resolve, 1.8 s cooldown, contact at frame 9, end at frame 22. One target, no lift on whiff, dead target, boss or temporarily launch-resistant enemy. Light targets rise higher than brutes. A basic attack can link to launcher after confirmed contact, and successful launch can link to air basic.
+- Air basic: contact at frame 5, end at frame 13, 0.24 s cooldown. Height-aware melee (45 world-unit tolerance), capped juggling; confirmed hits can extend vertical momentum. Jump cancel opens one frame after air contact, only once per continuous airborne sequence; resets basic cooldown, preserves horizontal velocity, spends one juggle extension. Dive can link after confirmed air contact, requires airborne state and uses a separate context from launcher cooldown; ends elevation and deals a close landing area hit.
+- Bounds: player airtime 1.65 s, enemy airtime 1.35 s, max three juggle extensions including jump cancel, 0.8 s landing resistance. Horizontal momentum retained without input in air; directional control uses lower acceleration. Defensive dodge/parry and taking damage force landing; height alone grants no invulnerability against existing attacks. Ground skills 1–3 require landing. These numbers are initial tuning, not measured balance.
+- Both procedural renderers display elevation and ground shadows. Training shows height/jump-cancel state. Touch Warden bar uses two compact rows. No authored aerial animation or full 3D collision system yet.
+- Run `node test_aerial.cjs`, `node test_expression.cjs`, `node test_practice.cjs`, `node test_renderer.cjs`. Logic suites passed against the actual inline source in a JS isolate with stub DOM/storage. Mock WebGL actor geometry height and shadow invariants passed; real browser GPU and input validation remain pending.
